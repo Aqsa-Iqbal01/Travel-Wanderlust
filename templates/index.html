@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanderlust | Premium Travel Experiences</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        
+        .hero-bg {
+            background: linear-gradient(rgba(0,20,60,0.8), rgba(0,30,80,0.85)), 
+                        url('https://picsum.photos/id/1015/1920/1080') center/cover no-repeat fixed;
+        }
+        .hero-text {
+            font-family: 'Playfair Display', serif;
+        }
+        .glass {
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+        .card-hover:hover {
+            transform: translateY(-20px);
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-white">
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full bg-slate-950/95 backdrop-blur-lg z-50 border-b border-blue-900">
+        <div class="max-w-7xl mx-auto px-8 py-6 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-plane text-4xl text-cyan-400"></i>
+                <span class="text-3xl font-bold tracking-tight">Wanderlust</span>
+            </div>
+            <div class="hidden md:flex gap-9 text-base font-medium">
+                <a href="#home" class="hover:text-cyan-400 transition">Home</a>
+                <a href="#destinations" class="hover:text-cyan-400 transition">Destinations</a>
+                <a href="#whyus" class="hover:text-cyan-400 transition">Why Us</a>
+                <a href="#contact" class="hover:text-cyan-400 transition">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="home" class="hero-bg min-h-screen flex items-center pt-20">
+        <div class="max-w-5xl mx-auto px-8 text-center">
+            <h1 class="text-6xl md:text-7xl hero-text font-bold leading-tight mb-6">Discover the<br>Extraordinary</h1>
+            <p class="text-xl md:text-2xl text-slate-200 max-w-2xl mx-auto mb-12">Luxury travel experiences crafted with passion.</p>
+            <button onclick="document.getElementById('destinations').scrollIntoView({behavior:'smooth'})" 
+                    class="bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-semibold text-lg px-12 py-5 rounded-3xl transition">
+                Explore Destinations
+            </button>
+        </div>
+    </section>
+
+    <!-- Destinations -->
+    <section id="destinations" class="py-24 bg-slate-900">
+        <div class="max-w-7xl mx-auto px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-bold hero-text mb-3">Signature Journeys</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass rounded-3xl overflow-hidden card-hover fade-in">
+                    <img src="https://picsum.photos/id/1015/800/600" alt="Maldives" class="w-full h-80 object-cover">
+                    <div class="p-8">
+                        <h3 class="text-2xl font-semibold mb-2">Maldives Overwater Villas</h3>
+                        <p class="text-slate-400 mb-6">Private villas floating above crystal clear lagoons.</p>
+                        <button onclick="openBookingModal('Maldives Overwater Villas')" 
+                                class="w-full bg-blue-600 hover:bg-blue-500 py-4 rounded-2xl font-medium">Book Now</button>
+                    </div>
+                </div>
+
+                <div class="glass rounded-3xl overflow-hidden card-hover fade-in">
+                    <img src="https://picsum.photos/id/1018/800/600" alt="Swiss Alps" class="w-full h-80 object-cover">
+                    <div class="p-8">
+                        <h3 class="text-2xl font-semibold mb-2">Swiss Alps Escape</h3>
+                        <p class="text-slate-400 mb-6">Snow-capped peaks and scenic luxury trains.</p>
+                        <button onclick="openBookingModal('Swiss Alps Escape')" 
+                                class="w-full bg-blue-600 hover:bg-blue-500 py-4 rounded-2xl font-medium">Book Now</button>
+                    </div>
+                </div>
+
+                <div class="glass rounded-3xl overflow-hidden card-hover fade-in">
+                    <img src="https://picsum.photos/id/133/800/600" alt="Japan" class="w-full h-80 object-cover">
+                    <div class="p-8">
+                        <h3 class="text-2xl font-semibold mb-2">Japan Cherry Blossom Trail</h3>
+                        <p class="text-slate-400 mb-6">Ancient temples and magical Sakura season.</p>
+                        <button onclick="openBookingModal('Japan Cherry Blossom Trail')" 
+                                class="w-full bg-blue-600 hover:bg-blue-500 py-4 rounded-2xl font-medium">Book Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us -->
+    <section id="whyus" class="py-24 bg-slate-950">
+        <div class="max-w-6xl mx-auto px-8 grid md:grid-cols-2 gap-16 items-center">
+            <div class="fade-in">
+                <h2 class="text-5xl font-bold hero-text mb-10">Why Choose Wanderlust?</h2>
+                <div class="space-y-8">
+                    <div class="flex gap-6">
+                        <i class="fa-solid fa-shield-halved text-5xl text-cyan-400"></i>
+                        <div><h4 class="text-2xl font-semibold">Fully Insured</h4><p class="text-slate-400">Complete protection on every journey.</p></div>
+                    </div>
+                    <div class="flex gap-6">
+                        <i class="fa-solid fa-users text-5xl text-cyan-400"></i>
+                        <div><h4 class="text-2xl font-semibold">Small Private Groups</h4><p class="text-slate-400">Maximum 12 travelers only.</p></div>
+                    </div>
+                </div>
+            </div>
+            <img src="https://picsum.photos/id/1012/800/600" class="rounded-3xl fade-in" alt="Travel">
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section id="contact" class="py-24 bg-slate-900">
+        <div class="max-w-2xl mx-auto px-8">
+            <div class="text-center mb-12 fade-in">
+                <h2 class="text-5xl font-bold hero-text mb-4">Get In Touch</h2>
+                <p class="text-slate-400 text-lg">Tell us about your dream trip. We'll make it happen.</p>
+            </div>
+            <form id="contactForm" class="glass p-10 rounded-3xl space-y-8 fade-in">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm text-slate-400 mb-2">Full Name</label>
+                        <input type="text" name="name" required class="form-input w-full bg-slate-800 border border-slate-700 rounded-2xl px-6 py-4 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm text-slate-400 mb-2">Email Address</label>
+                        <input type="email" name="email" required class="form-input w-full bg-slate-800 border border-slate-700 rounded-2xl px-6 py-4 outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm text-slate-400 mb-2">Subject</label>
+                    <input type="text" name="subject" placeholder="e.g. Maldives Honeymoon Package" 
+                           class="form-input w-full bg-slate-800 border border-slate-700 rounded-2xl px-6 py-4 outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm text-slate-400 mb-2">Your Message</label>
+                    <textarea name="message" rows="6" required placeholder="Write your requirements..."
+                              class="form-input w-full bg-slate-800 border border-slate-700 rounded-3xl px-6 py-4 outline-none"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-gradient-to-r from-cyan-500 to-blue-600 py-5 rounded-3xl font-semibold text-lg">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-16 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-8">
+            <div class="grid md:grid-cols-3 gap-12">
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <i class="fa-solid fa-plane text-4xl text-cyan-400"></i>
+                        <span class="text-3xl font-bold">Wanderlust</span>
+                    </div>
+                    <p class="text-slate-400">Crafting unforgettable luxury travel experiences since 2018.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-lg mb-6">Quick Links</h4>
+                    <div class="space-y-3 text-slate-400">
+                        <a href="#" class="block hover:text-cyan-400">Destinations</a>
+                        <a href="#" class="block hover:text-cyan-400">Packages</a>
+                        <a href="#" class="block hover:text-cyan-400">Experiences</a>
+                        <a href="#" class="block hover:text-cyan-400">About Us</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-lg mb-6">Connect With Us</h4>
+                    <div class="flex gap-6 text-3xl text-slate-400">
+                        <a href="#" class="hover:text-cyan-400"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="hover:text-cyan-400"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#" class="hover:text-cyan-400"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="#" class="hover:text-cyan-400"><i class="fa-brands fa-twitter"></i></a>
+                    </div>
+                    <div class="mt-8 text-sm text-slate-400">
+                        <p>Karachi, Pakistan</p>
+                        <p>+92 300 1234567</p>
+                        <p>hello@wanderlust.pk</p>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center text-slate-500 text-sm mt-16">
+                © 2026 Wanderlust • All Rights Reserved
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI Travel Agent -->
+    <button onclick="toggleAgent()" 
+            class="fixed bottom-6 right-6 w-14 h-14 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-all z-[200] text-white text-2xl">
+        <i class="fa-solid fa-robot"></i>
+    </button>
+
+    <div id="agentChat" class="hidden fixed bottom-24 right-6 w-96 bg-slate-900 rounded-3xl shadow-2xl border border-slate-700 overflow-hidden z-[210]">
+        <div class="bg-slate-800 px-5 py-4 flex items-center justify-between border-b border-slate-700">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 bg-cyan-500 rounded-full flex items-center justify-center text-xl">✈️</div>
+                <div>
+                    <p class="font-semibold">Wanderlust Assistant</p>
+                    <p class="text-xs text-emerald-400">Online • Travel Expert</p>
+                </div>
+            </div>
+            <button onclick="toggleAgent()" class="text-slate-400 hover:text-white text-2xl">×</button>
+        </div>
+
+        <div id="agentMessages" class="h-96 p-5 overflow-y-auto bg-slate-950 space-y-4">
+            <div class="flex gap-3">
+                <div class="w-8 h-8 bg-cyan-500 rounded-full flex-shrink-0 flex items-center justify-center text-sm">✈️</div>
+                <div class="bg-slate-800 rounded-2xl rounded-tl-none px-4 py-3 max-w-[80%]">
+                    Hello! I'm your travel assistant. How can I help you today?
+                </div>
+            </div>
+        </div>
+
+        <div class="p-4 border-t border-slate-700 bg-slate-900">
+            <div class="flex gap-2">
+                <input id="agentInput" type="text" placeholder="Ask me anything about travel..." 
+                       class="flex-1 bg-slate-800 border border-slate-700 rounded-2xl px-5 py-3 focus:outline-none focus:border-cyan-400">
+                <button onclick="sendAgentMessage()" class="bg-cyan-500 hover:bg-cyan-400 px-6 rounded-2xl font-medium">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center z-[100]">
+        <div class="glass rounded-3xl max-w-lg w-full mx-4 overflow-hidden">
+            <div class="px-8 py-6 border-b border-slate-700 flex justify-between items-center">
+                <h2 class="text-2xl font-semibold" id="modalTitle">Book Your Trip</h2>
+                <button onclick="closeModal()" class="text-3xl text-slate-400 hover:text-white">×</button>
+            </div>
+            <form id="bookingForm" class="p-8 space-y-6">
+                <input type="hidden" id="modalDestination" name="destination">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm text-slate-400 mb-2">Full Name</label>
+                        <input type="text" name="name" required class="w-full bg-slate-800 border border-slate-700 rounded-2xl px-6 py-4 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm text-slate-400 mb-2">Email</label>
+                        <input type="email" name="email" required class="w-full bg-slate-800 border border-slate-700 rounded-2xl px-6 py-4 outline-none">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm text-slate-400 mb-2">Phone</label>
+                        <input type="tel" name="phone" required class="w-full bg-slate-800 border border-slate-700 rounded-2xl px-6 py-4 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm text-slate-400 mb-2">Travel Date</label>
+                        <input type="date" name="date" required class="w-full bg-slate-800 border border-slate-700 rounded-2xl px-6 py-4 outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm text-slate-400 mb-2">Number of Travelers</label>
+                    <input type="number" name="persons" min="1" value="2" required class="w-full bg-slate-800 border border-slate-700 rounded-2xl px-6 py-4 outline-none">
+                </div>
+                <button type="submit" class="w-full bg-gradient-to-r from-cyan-500 to-blue-600 py-5 rounded-3xl font-semibold text-lg">Confirm Booking</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Thank You Popup -->
+    <div id="thankYouPopup" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center z-[120]">
+        <div class="bg-slate-900 rounded-3xl p-12 max-w-md text-center">
+            <i class="fa-solid fa-circle-check text-7xl text-emerald-500 mb-6"></i>
+            <h2 class="text-4xl font-bold mb-4">Thank You!</h2>
+            <p id="thankYouMessage" class="text-lg text-slate-300 mb-8"></p>
+            <button onclick="closeThankYou()" class="bg-cyan-500 text-slate-900 px-10 py-4 rounded-2xl font-semibold text-lg">Back to Home</button>
+        </div>
+    </div>
+
+    <script>
+        // Scroll Animation
+        function handleScroll() {
+            document.querySelectorAll('.fade-in').forEach(el => {
+                if (el.getBoundingClientRect().top < window.innerHeight * 0.85) {
+                    el.classList.add('visible');
+                }
+            });
+        }
+        window.addEventListener('scroll', handleScroll);
+        window.addEventListener('load', handleScroll);
+
+        // Booking Modal
+        function openBookingModal(destination) {
+            document.getElementById('modalTitle').textContent = `Book ${destination}`;
+            document.getElementById('modalDestination').value = destination;
+            document.getElementById('bookingModal').classList.remove('hidden');
+            document.getElementById('bookingModal').classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('bookingModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Thank You
+        function showThankYou(message) {
+            document.getElementById('thankYouMessage').textContent = message;
+            document.getElementById('thankYouPopup').classList.remove('hidden');
+        }
+
+        function closeThankYou() {
+            document.getElementById('thankYouPopup').classList.add('hidden');
+        }
+
+        // Booking Form
+        document.getElementById('bookingForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            try {
+                const res = await fetch('/process-booking', { method: 'POST', body: formData });
+                const data = await res.json();
+                if (data.status === "success") {
+                    showThankYou(data.message);
+                    closeModal();
+                }
+            } catch (err) {
+                alert("Connection error!");
+            }
+        });
+
+        // Contact Form
+        document.getElementById('contactForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const original = btn.innerHTML;
+            btn.innerHTML = 'Sending...';
+            btn.disabled = true;
+
+            try {
+                const res = await fetch('/contact', { method: 'POST', body: new FormData(e.target) });
+                const data = await res.json();
+                if (data.status === "success") {
+                    showThankYou(data.message);
+                    e.target.reset();
+                }
+            } catch (err) {
+                alert("Failed to send message.");
+            }
+            btn.innerHTML = original;
+            btn.disabled = false;
+        });
+
+        // AI Agent
+        function toggleAgent() {
+            document.getElementById('agentChat').classList.toggle('hidden');
+        }
+
+        function sendAgentMessage() {
+            const input = document.getElementById('agentInput');
+            const msg = input.value.trim();
+            if (!msg) return;
+
+            const container = document.getElementById('agentMessages');
+
+            // User Message
+            const userMsg = document.createElement('div');
+            userMsg.className = 'flex justify-end';
+            userMsg.innerHTML = `<div class="bg-blue-600 rounded-2xl rounded-tr-none px-4 py-3 max-w-[80%]">${msg}</div>`;
+            container.appendChild(userMsg);
+
+            input.value = '';
+
+            // Agent Reply (Website related only)
+            setTimeout(() => {
+                let reply = "I'm here to help you with information available on this website.";
+
+                const lower = msg.toLowerCase();
+                if (lower.includes("maldives")) reply = "Maldives Overwater Villas starts at $2499. It's our most popular luxury package.";
+                else if (lower.includes("swiss") || lower.includes("alps")) reply = "Swiss Alps Escape starts at $1899 and includes scenic train journey.";
+                else if (lower.includes("japan") || lower.includes("cherry")) reply = "Japan Cherry Blossom Trail starts at $3299. Best time is March-April.";
+                else if (lower.includes("book") || lower.includes("booking")) reply = "Click on any 'Book Now' button to open the booking form.";
+                else if (lower.includes("price") || lower.includes("cost")) reply = "Our packages range from $1899 to $3299 depending on destination.";
+
+                const agentMsg = document.createElement('div');
+                agentMsg.className = 'flex gap-3';
+                agentMsg.innerHTML = `
+                    <div class="w-8 h-8 bg-cyan-500 rounded-full flex-shrink-0 flex items-center justify-center text-sm">✈️</div>
+                    <div class="bg-slate-800 rounded-2xl rounded-tl-none px-4 py-3 max-w-[80%]">${reply}</div>
+                `;
+                container.appendChild(agentMsg);
+                container.scrollTop = container.scrollHeight;
+            }, 700);
+        }
+
+        document.getElementById('agentInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendAgentMessage();
+        });
+    </script>
+</body>
+</html>
