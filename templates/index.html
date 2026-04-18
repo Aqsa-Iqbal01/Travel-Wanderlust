@@ -34,6 +34,27 @@
             opacity: 1;
             transform: translateY(0);
         }
+
+        /* Premium Smooth Glass Slide Menu */
+        .glass-slide-menu {
+            background: rgba(15, 23, 42, 0.88);
+            backdrop-filter: blur(24px);
+            border-left: 1px solid rgba(255, 255, 255, 0.20);
+            box-shadow: -15px 0 50px -15px rgba(0, 0, 0, 0.7);
+            transform: translateX(100%);
+            transition: all 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+        }
+        .glass-slide-menu.open {
+            transform: translateX(0);
+        }
+
+        .menu-link {
+            transition: all 0.3s ease;
+        }
+        .menu-link:hover {
+            transform: translateX(15px);
+            color: rgb(103, 232, 249);
+        }
     </style>
 </head>
 <body class="bg-slate-950 text-white">
@@ -45,14 +66,50 @@
                 <i class="fa-solid fa-plane text-4xl text-cyan-400"></i>
                 <span class="text-3xl font-bold tracking-tight">Wanderlust</span>
             </div>
+            
+            <!-- Desktop Menu -->
             <div class="hidden md:flex gap-9 text-base font-medium">
                 <a href="#home" class="hover:text-cyan-400 transition">Home</a>
                 <a href="#destinations" class="hover:text-cyan-400 transition">Destinations</a>
                 <a href="#whyus" class="hover:text-cyan-400 transition">Why Us</a>
                 <a href="#contact" class="hover:text-cyan-400 transition">Contact</a>
             </div>
+
+            <!-- Mobile Hamburger -->
+            <button onclick="toggleSlideMenu()" class="md:hidden text-3xl text-white focus:outline-none">
+                <i class="fa-solid fa-bars"></i>
+            </button>
         </div>
     </nav>
+
+    <!-- Premium Glass Slide Menu -->
+    <div id="slideMenu" class="glass-slide-menu fixed top-0 right-0 h-full w-72 z-[100] pt-6">
+        <div class="p-8">
+            <div class="flex justify-end mb-12">
+                <button onclick="toggleSlideMenu()" 
+                        class="text-4xl text-slate-300 hover:text-white transition-all hover:rotate-90">
+                    ×
+                </button>
+            </div>
+            
+            <div class="flex flex-col gap-8 text-xl font-medium">
+                <a href="#home" onclick="toggleSlideMenu()" class="menu-link">Home</a>
+                <a href="#destinations" onclick="toggleSlideMenu()" class="menu-link">Destinations</a>
+                <a href="#whyus" onclick="toggleSlideMenu()" class="menu-link">Why Us</a>
+                <a href="#contact" onclick="toggleSlideMenu()" class="menu-link">Contact</a>
+            </div>
+
+            <div class="mt-20 pt-10 border-t border-slate-700">
+                <div class="flex items-center gap-3 mb-4">
+                    <i class="fa-solid fa-plane text-3xl text-cyan-400"></i>
+                    <span class="text-2xl font-bold tracking-tight">Wanderlust</span>
+                </div>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    Crafting unforgettable luxury travel experiences.
+                </p>
+            </div>
+        </div>
+    </div>
 
     <!-- Hero -->
     <section id="home" class="hero-bg min-h-screen flex items-center pt-20">
@@ -161,7 +218,7 @@
     </section>
 
     <!-- Footer -->
-    <footer class="bg-black py-16 border-t border-slate-800">
+    <footer class="bg-black py-16 border-t border-slate-800 pb-24 md:pb-16">
         <div class="max-w-7xl mx-auto px-8">
             <div class="grid md:grid-cols-3 gap-12">
                 <div>
@@ -207,6 +264,7 @@
         <i class="fa-solid fa-robot"></i>
     </button>
 
+    <!-- AI Agent Chat -->
     <div id="agentChat" class="hidden fixed bottom-24 right-6 w-96 bg-slate-900 rounded-3xl shadow-2xl border border-slate-700 overflow-hidden z-[210]">
         <div class="bg-slate-800 px-5 py-4 flex items-center justify-between border-b border-slate-700">
             <div class="flex items-center gap-3">
@@ -288,6 +346,19 @@
     </div>
 
     <script>
+        // Smooth Glass Slide Menu
+        function toggleSlideMenu() {
+            const menu = document.getElementById('slideMenu');
+            menu.classList.toggle('open');
+        }
+
+        // Close menu on link click
+        document.querySelectorAll('#slideMenu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('slideMenu').classList.remove('open');
+            });
+        });
+
         // Scroll Animation
         function handleScroll() {
             document.querySelectorAll('.fade-in').forEach(el => {
@@ -373,7 +444,6 @@
 
             const container = document.getElementById('agentMessages');
 
-            // User Message
             const userMsg = document.createElement('div');
             userMsg.className = 'flex justify-end';
             userMsg.innerHTML = `<div class="bg-blue-600 rounded-2xl rounded-tr-none px-4 py-3 max-w-[80%]">${msg}</div>`;
@@ -381,16 +451,12 @@
 
             input.value = '';
 
-            // Agent Reply (Website related only)
             setTimeout(() => {
                 let reply = "I'm here to help you with information available on this website.";
-
                 const lower = msg.toLowerCase();
-                if (lower.includes("maldives")) reply = "Maldives Overwater Villas starts at $2499. It's our most popular luxury package.";
-                else if (lower.includes("swiss") || lower.includes("alps")) reply = "Swiss Alps Escape starts at $1899 and includes scenic train journey.";
-                else if (lower.includes("japan") || lower.includes("cherry")) reply = "Japan Cherry Blossom Trail starts at $3299. Best time is March-April.";
-                else if (lower.includes("book") || lower.includes("booking")) reply = "Click on any 'Book Now' button to open the booking form.";
-                else if (lower.includes("price") || lower.includes("cost")) reply = "Our packages range from $1899 to $3299 depending on destination.";
+                if (lower.includes("maldives")) reply = "Maldives Overwater Villas starts at $2499.";
+                else if (lower.includes("swiss") || lower.includes("alps")) reply = "Swiss Alps Escape starts at $1899.";
+                else if (lower.includes("japan") || lower.includes("cherry")) reply = "Japan Cherry Blossom Trail starts at $3299.";
 
                 const agentMsg = document.createElement('div');
                 agentMsg.className = 'flex gap-3';
